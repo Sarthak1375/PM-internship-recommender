@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM Internship Recommender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PM Internship Recommender</h1>
+      <div class="lang-buttons">
+        <button id="btn-hi">हिन्दी</button>
+        <button id="btn-en" class="active">English</button>
+      </div>
+    </header>
+
+    <section class="form-section">
+      <input type="text" id="education" placeholder="Education (e.g., BA in Arts)">
+      <input type="text" id="skills" placeholder="Skills (comma separated)">
+      <input type="text" id="interests" placeholder="Interests / Sectors">
+      <input type="text" id="location" placeholder="Location preference (city / remote)">
+      <button id="btn-recommend">Get Suggestions</button>
+    </section>
+
+    <section id="results" class="results-section">
+      <p class="no-results">Fill the form and press 'Get Suggestions'.</p>
+      <div id="pagination"></div>
+    </section>
+  </div>
+
+  <script>
+    // Default language
+    let currentLang = "en"; // en = English, hi = Hindi
+
+    // Translation dictionary
+    const translations = {
+      hi: {
+        title: "पीएम इंटर्नशिप सुझावकर्ता",
+        edu: "शिक्षा (उदा: कला में स्नातक)",
+        skills: "कौशल (अल्पविराम से अलग)",
+        interests: "रुचियाँ / क्षेत्र",
+        location: "स्थान वरीयता (शहर / दूरस्थ)",
+        button: "सुझाव प्राप्त करें",
+        noResults: "फॉर्म भरें और 'सुझाव प्राप्त करें' दबाएँ।"
+      },
+      en: {
+        title: "PM Internship Recommender",
+        edu: "Education (e.g., BA in Arts)",
+        skills: "Skills (comma separated)",
+        interests: "Interests / Sectors",
+        location: "Location preference (city / remote)",
+        button: "Get Suggestions",
+        noResults: "Fill the form and press 'Get Suggestions'."
+      }
+    };
+
+    // Function to switch language
+    function setLanguage(lang) {
+      currentLang = lang;
+
+      document.querySelector("header h1").innerText = translations[lang].title;
+      document.getElementById("education").placeholder = translations[lang].edu;
+      document.getElementById("skills").placeholder = translations[lang].skills;
+      document.getElementById("interests").placeholder = translations[lang].interests;
+      document.getElementById("location").placeholder = translations[lang].location;
+      document.getElementById("btn-recommend").innerText = translations[lang].button;
+      document.querySelector(".no-results").innerText = translations[lang].noResults;
+
+      // Toggle button active state
+      document.getElementById("btn-hi").classList.toggle("active", lang === "hi");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    // Event listeners for buttons
+    document.getElementById("btn-hi").addEventListener("click", () => setLanguage("hi"));
+    document.getElementById("btn-en").addEventListener("click", () => setLanguage("en"));
+
+    // Initialize with English as default
+    setLanguage("en");
+  </script>
+</body>
+</html>
